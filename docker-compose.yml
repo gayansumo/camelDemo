@@ -1,0 +1,13 @@
+# Local infrastructure for the camelDemo modules.
+#   Start:  docker compose up -d
+#   Stop:   docker compose down
+#   Logs:   docker compose logs -f activemq
+
+services:
+  activemq:
+    image: rmohr/activemq:5.15.9
+    container_name: activemq
+    restart: unless-stopped
+    ports:
+      - "61616:61616"   # OpenWire (JMS) - spring.activemq.broker-url=tcp://localhost:61616
+      - "8161:8161"     # Web console - http://localhost:8161/admin (admin/admin)
